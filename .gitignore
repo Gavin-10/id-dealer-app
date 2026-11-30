@@ -22,3 +22,21 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Testing & logs
+coverage/
+test-results/
+playwright-report/
+*.log
+npm-debug.log*
+
+# Editor & swap files
+.idea/
+*.swp
+*.swo
+*~
+
+# Personal agent files
+BLITZ.local.md
+CLAUDE.local.md
+

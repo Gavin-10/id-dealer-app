@@ -1,5 +1,4 @@
-
-import { authClient } from '$lib/client';
+import { authClient } from '$lib/client.js';
 import { redirect, type Handle } from '@sveltejs/kit';
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -13,7 +12,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 				fetch: event.fetch,
 				headers: {
 					cookie: event.request.headers.get('cookie') ?? '',
-					origin: event.url.origin,
+					origin: event.url.origin
 				}
 			}
 		});
@@ -27,15 +26,16 @@ export const handle: Handle = async ({ event, resolve }) => {
 		event.locals.error = true;
 	}
 
-	const atLogin = event.route.id === '/login';
+	const isPublicAuthRoute = event.route.id === '/login' || event.route.id === '/forgot-password';
 
-	if (!event.locals.session && !atLogin) {
+	// Implements: AUTH-01, AUTH-08
+	if (!event.locals.session && !isPublicAuthRoute) {
 		throw redirect(302, '/login');
 	}
 
-	if (event.locals.session && atLogin) {
+	if (event.locals.session && isPublicAuthRoute) {
 		throw redirect(302, '/');
 	}
 
 	return resolve(event);
-}
+};

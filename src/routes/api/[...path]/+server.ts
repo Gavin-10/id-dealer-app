@@ -1,4 +1,3 @@
-
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { PUBLIC_API_URL } from '$env/static/public';
@@ -14,17 +13,18 @@ export const fallback: RequestHandler = async ({ request, url }) => {
 			method: request.method,
 			headers: headers,
 			body: request.body,
-			duplex: 'half',
+			redirect: 'manual',
+			// @ts-expect-error duplex is required for streaming request bodies in Node fetch
+			duplex: 'half'
 		});
 
 		return new Response(res.body, {
 			status: res.status,
 			statusText: res.statusText,
-			headers: res.headers,
+			headers: res.headers
 		});
-
 	} catch (e) {
 		console.error('Proxy error:', e);
 		throw error(502, 'Bad Gateway: Could not reach API');
 	}
-}
+};
