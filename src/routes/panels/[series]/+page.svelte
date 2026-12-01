@@ -51,12 +51,14 @@
 
 <!--Snippet for each of the series market blurbs-->
 {#snippet market(market: string, text: string)}
-    {@html getIcon(market)}
-    <div class="border border-white rounded-full mx-3"></div>
-    <div class="w-[70%] text-white">
-        <h3 class="{smallTitle}">{market}</h3>
-        <hr />
-        <p>{text}</p>
+    <div class="text-blue-500 flex lg:w-1/2 my-3">
+        {@html getIcon(market)}
+        <div class="border border-white rounded-full mx-3"></div>
+        <div class="w-[70%] text-white">
+            <h3 class="{smallTitle}">{market}</h3>
+            <hr />
+            <p>{text}</p>
+        </div>
     </div>
 {/snippet}
 
