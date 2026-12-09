@@ -72,7 +72,7 @@
 		: ''}
 >
 	<div
-		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center absolute z-10 top-0 left-0"
+		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center shadow-lg"
 	>
 		<a
 			href={resolve('/')}

@@ -122,9 +122,7 @@
     </AlertDialog.Portal>
 </AlertDialog.Root>
 
-<img class="h-[225px] md:h-[550px] stage" src="/led_display.jpg" alt="Sample Display" />
 <div class="m-auto md:w-4/5 sm:w-full p-3">
-    <h1 class="{largeTitle} mt-[-165px] mb-[90px] md:mt-[-330px] md:mb-[230px]">Welcome</h1>
 
     <!--Dealer profile segment-->
     <h2 class="{medTitle}">Your Profile</h2>
