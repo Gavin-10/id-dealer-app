@@ -8,6 +8,7 @@
 
 	let email = $state('');
 	let loading = $state(false);
+	let linkSent = $state(false);
 	let message = $state('Forgot Password');
 
 	const sendResetLink = async (e: Event) => {
@@ -32,6 +33,7 @@
 				message = 'Check Your Email For Reset Link';
 				loading = false;
 				form.reset();
+				linkSent = true;
 			}
 		} catch {
 			message = 'Reset Request Failed';
@@ -48,30 +50,32 @@
 		<form id="forgot-password-form" autocomplete="off">
 			<h1 class={smallTitle}>{message}</h1>
 
-			<div class="my-5">
-				<TextInput
-					bind:value={email}
-					tag="email"
-					label="Email"
-					color="blue"
-					type="email"
-					required
-				/>
-			</div>
+			{#if !linkSent}
+				<div class="my-5">
+					<TextInput
+						bind:value={email}
+						tag="email"
+						label="Email"
+						color="blue"
+						type="email"
+						required
+					/>
+				</div>
 
-			<div class="flex items-center justify-between">
-				<button
-					type="button"
-					class={flatGlassButton}
-					onclick={async () => await goto(resolve('/login'))}>Cancel</button
-				>
-				<button
-					type="submit"
-					class="{flatGlassButton} {loading ? 'animate-bounce' : ''}"
-					disabled={loading}
-					onclick={sendResetLink}>Send Reset Link</button
-				>
-			</div>
+				<div class="flex items-center justify-between">
+					<button
+						type="button"
+						class={flatGlassButton}
+						onclick={async () => await goto(resolve('/login'))}>Cancel</button
+					>
+					<button
+						type="submit"
+						class="{flatGlassButton} {loading ? 'animate-bounce' : ''}"
+						disabled={loading}
+						onclick={sendResetLink}>Send Reset Link</button
+					>
+				</div>
+			{/if}
 		</form>
 	</div>
 </div>
