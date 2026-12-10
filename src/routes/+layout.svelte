@@ -54,7 +54,7 @@
 
 <!--Snippet for nav bar drop down menu-->
 {#snippet content(items: { title: string; href: string }[])}
-	<NavigationMenu.Content class="absolute top-16 w-full sm:w-auto">
+	<NavigationMenu.Content class="absolute z-30 top-16 w-full sm:w-auto">
 		<ul class={glassMenu}>
 			{#each items as item (item.title)}
 				<li class={glassMenuItem}>
@@ -72,11 +72,11 @@
 		: ''}
 >
 	<div
-		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center shadow-lg"
+		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center shadow-lg bg-slate-100"
 	>
 		<a
 			href={resolve('/')}
-			class="logo backdrop-blur-md ${transitionSizeLarge} rounded-md backdrop-hue-rotate-30 hover:cursor-pointer"
+			class="logo ${transitionSizeLarge} rounded-md hover:cursor-pointer border border-blue-800"
 		>
 			<img class="logo" src={asset('/logo_clear.png')} alt="Imagine Display Logo" />
 		</a>

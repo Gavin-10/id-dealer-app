@@ -7,7 +7,7 @@ const transitionBase = 'transition duration-300 ease-in-out';
 export const transitionSizeSmall = `${transitionBase} md:hover:scale-103`;
 export const transitionSizeLarge = `${transitionBase} md:hover:scale-110`;
 
-export const flatGlassButton = `backdrop-blur-md ${transitionSizeLarge} hover:cursor-pointer p-3 rounded-md backdrop-hue-rotate-30`;
+export const flatGlassButton = `${transitionSizeLarge} hover:cursor-pointer p-3 rounded-md border border-slate-700 text-slate-700`;
 export const roundedGlassButton = `${roundedGlass} ${transitionSizeLarge} hover:cursor-pointer px-5 py-3 rounded-md`;
 
 export const smallTitle = 'font-normal text-4xl';

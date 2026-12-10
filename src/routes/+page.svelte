@@ -27,6 +27,8 @@
     let showDialog = $state(false);
     let formSuccess = $state(false);
 
+    const actionButton = `bg-slate-300 shadow-sm rounded-2xl h-full flex items-center justify-between font-normal text-left text-4xl py-5 px-12 hover:cursor-pointer ${transitionSizeSmall}`
+
     const US_STATES = [
         "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
         "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
@@ -128,7 +130,7 @@
     <h2 class="{medTitle}">Your Profile</h2>
     <div class="flex flex-col md:flex-row items-stretch justify-between mt-3">
         <!--Profile Information-->
-        <div class="w-full p-3 gradient rounded-md mr-0 md:mr-3">
+        <div class="w-full p-3 rounded-2xl bg-slate-100 shadow-xl mr-0 md:mr-3">
             <div class="flex justify-between items-center">
                 <h3 class="font-semibold text-2xl inline">{data.user?.tier} Dealer</h3>
                 <button onclick={() => tierDialog = true} class="{flatGlassButton} backdrop-hue-rotate-30">Change Tier</button>
@@ -190,15 +192,15 @@
         </div>
         <!--Profile Actions-->
         <div class="w-full h-auto ml-0 sm:ml-3 mt-3 md:mt-0 flex flex-col justify-between">
-            <a href={resolve("/orders")} class="{mediumGlass} h-full mb-3 flex items-center justify-between font-normal text-left text-4xl py-5 px-12 hover:cursor-pointer {transitionSizeSmall}">
+            <a href={resolve("/orders")} class="mb-3 {actionButton}">
                 Manage Orders
                 <Package size="64"/>
             </a>
-            <a href={resolve("/contact-us")} class="{mediumGlass} h-full flex items-center justify-between font-normal text-left text-4xl py-5 px-12 hover:cursor-pointer {transitionSizeSmall}">
+            <a href={resolve("/contact-us")} class="{actionButton}">
                 Contact Us
                 <Headset size="64"/>
             </a>
-            <button onclick={() => editInfo = true} class="{mediumGlass} h-full mt-3 flex items-center justify-between font-normal text-left text-4xl py-5 px-12 hover:cursor-pointer {transitionSizeSmall}">
+            <button onclick={() => editInfo = true} class="mt-3 {actionButton}">
                 Edit Account
                 <Pencil size="64"/>
             </button>
