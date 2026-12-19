@@ -1,7 +1,7 @@
 
 <script lang="ts">
     import TextInput from '$lib/components/TextInput.svelte';
-    import {flatGlassButton, mediumGlass, smallTitle} from "$lib/styles/styles.ts";
+    import {secondaryButton, mediumGlass, smallTitle, primaryButton, primarySurface} from "$lib/styles/styles.ts";
     import { authClient } from "$lib/client.ts";
     import { goto } from '$app/navigation';
     import { resolve } from "$app/paths";
@@ -49,9 +49,9 @@
     }
 </script>
 
-<img class="h-[100vh] w-[100%]" src="/pixels.png" alt="background"/>
+<img class="h-[100vh] w-[100%]" src="/pixels.jpeg" alt="background"/>
 <div class="w-full md:w-lg fixed top-0 left-0 md:top-[50%] md:left-[50%] md:translate-x-[-50%] md:translate-y-[-50%]">
-    <div class="{mediumGlass} p-5 m-5">
+    <div class="{primarySurface} p-5 m-5">
         <form id="password-form" autocomplete="off">
             <h1 class={smallTitle}>{message}</h1>
 
@@ -62,8 +62,8 @@
             </div>
 
             <div class="flex justify-between items-center">
-                <button type="reset" class={flatGlassButton} onclick={async () => await goto(resolve('/'))}>Cancel</button>
-                <button type="submit" class="{flatGlassButton} { loading ? 'animate-bounce' : '' }" disabled={loading} onclick={changePassword}>Change Password</button>
+                <button type="reset" class={secondaryButton} onclick={async () => await goto(resolve('/'))}>Cancel</button>
+                <button type="submit" class="{primaryButton} { loading ? 'animate-bounce' : '' }" disabled={loading} onclick={changePassword}>Change Password</button>
             </div>
         </form>
     </div>

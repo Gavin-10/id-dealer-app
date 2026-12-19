@@ -7,7 +7,7 @@
 	import { NavigationMenu } from 'bits-ui';
 	import { ChevronDown, House, Headset, Package, Layers, LogOut } from '@lucide/svelte';
 	import {
-		flatGlassButton,
+		secondaryButton,
 		glassMenu,
 		glassMenuItem,
 		transitionSizeLarge
@@ -43,7 +43,7 @@
 	};
 
 	//styles
-	const navButtons = `relative flex mx-3 p-3 ${flatGlassButton}`;
+	const navButtons = `relative flex mx-3 p-3 ${secondaryButton}`;
 	const navTrigger = 'relative flex mx-3 p-3 hover:cursor-pointer';
 
 	const logout = async () => {
@@ -54,7 +54,7 @@
 
 <!--Snippet for nav bar drop down menu-->
 {#snippet content(items: { title: string; href: string }[])}
-	<NavigationMenu.Content class="absolute z-30 top-16 w-full sm:w-auto">
+	<NavigationMenu.Content class="absolute z-60 top-16 w-full sm:w-auto">
 		<ul class={glassMenu}>
 			{#each items as item (item.title)}
 				<li class={glassMenuItem}>
@@ -72,11 +72,11 @@
 		: ''}
 >
 	<div
-		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center shadow-lg bg-slate-100"
+		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center shadow-lg bg-slate-100 z-50"
 	>
 		<a
 			href={resolve('/')}
-			class="logo ${transitionSizeLarge} rounded-md hover:cursor-pointer border border-blue-800"
+			class="logo {transitionSizeLarge} inset-shadow-sm inset-shadow-slate-300 bg-slate-200 hover:cursor-pointer rounded-md text-slate-700"
 		>
 			<img class="logo" src={asset('/logo_clear.png')} alt="Imagine Display Logo" />
 		</a>
@@ -224,7 +224,7 @@
 		? 'hidden'
 		: ''} relative z-5"
 >
-	<div class="bg-sky-800 p-10">
+	<div class="bg-slate-400 p-10">
 		<p class="text-center">&copy Copyright Imagine Displays. All rights reserved.</p>
 	</div>
 </footer>

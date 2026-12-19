@@ -1,7 +1,7 @@
 <!-- Implements: AUTH-09 -->
 <script lang="ts">
 	import TextInput from '$lib/components/TextInput.svelte';
-	import { flatGlassButton, mediumGlass, smallTitle } from '$lib/styles/styles.js';
+	import {secondaryButton, mediumGlass, smallTitle, primaryButton, primarySurface} from '$lib/styles/styles.js';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 
@@ -52,11 +52,11 @@
 	};
 </script>
 
-<img class="h-[100vh] w-[100%]" src="/pixels.png" alt="background" />
+<img class="h-[100vh] w-[100%]" src="/pixels.jpeg" alt="background" />
 <div
 	class="fixed top-0 left-0 w-full md:top-[50%] md:left-[50%] md:w-lg md:translate-x-[-50%] md:translate-y-[-50%]"
 >
-	<div class="{mediumGlass} m-5 p-5">
+	<div class="{primarySurface} m-5 p-5">
 		<form id="set-password-form" autocomplete="off">
 			<h1 class={smallTitle}>{message}</h1>
 
@@ -80,12 +80,12 @@
 			</div>
 
 			<div class="flex items-center justify-between">
-				<button type="reset" class={flatGlassButton} onclick={async () => await goto(resolve('/'))}
+				<button type="reset" class={secondaryButton} onclick={async () => await goto(resolve('/'))}
 					>Cancel</button
 				>
 				<button
 					type="submit"
-					class="{flatGlassButton} {loading ? 'animate-bounce' : ''}"
+					class="{primaryButton} {loading ? 'animate-bounce' : ''}"
 					disabled={loading}
 					onclick={setPassword}>Set Password</button
 				>

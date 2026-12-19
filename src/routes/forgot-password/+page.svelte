@@ -1,7 +1,7 @@
 <!-- Implements: AUTH-08 -->
 <script lang="ts">
 	import TextInput from '$lib/components/TextInput.svelte';
-	import { flatGlassButton, mediumGlass, smallTitle } from '$lib/styles/styles.js';
+	import {secondaryButton, primaryButton, smallTitle, primarySurface} from '$lib/styles/styles.js';
 	import { authClient } from '$lib/client.js';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
@@ -42,11 +42,11 @@
 	};
 </script>
 
-<img class="h-[100vh] w-[100%]" src="/pixels.png" alt="background" />
+<img class="h-[100vh] w-[100%]" src="/pixels.jpeg" alt="background" />
 <div
 	class="fixed top-0 left-0 w-full md:top-[50%] md:left-[50%] md:w-lg md:translate-x-[-50%] md:translate-y-[-50%]"
 >
-	<div class="{mediumGlass} m-5 p-5">
+	<div class="{primarySurface} m-5 p-5">
 		<form id="forgot-password-form" autocomplete="off">
 			<h1 class={smallTitle}>{message}</h1>
 
@@ -65,12 +65,12 @@
 				<div class="flex items-center justify-between">
 					<button
 						type="button"
-						class={flatGlassButton}
+						class={secondaryButton}
 						onclick={async () => await goto(resolve('/login'))}>Cancel</button
 					>
 					<button
 						type="submit"
-						class="{flatGlassButton} {loading ? 'animate-bounce' : ''}"
+						class="{primaryButton} {loading ? 'animate-bounce' : ''}"
 						disabled={loading}
 						onclick={sendResetLink}>Send Reset Link</button
 					>

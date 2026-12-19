@@ -1,11 +1,11 @@
 
 <script lang="ts">
     import {
-        flatGlassButton,
+        secondaryButton,
         glassMenu,
         glassMenuItem, largeTitle,
         mediumAccentGlassButton,
-        medTitle,
+        medTitle, primaryButton,
     } from "$lib/styles/styles.ts";
     import Card from "$lib/components/Card.svelte";
     import { Label, Select } from "bits-ui";
@@ -93,8 +93,8 @@
         <div class="w-full md:w-100 mr-3">
             <SelectInput tag="group" label="Group" defaultVal="All Groups" bind:selectedOption={selectedGroup} options={groups} large/>
         </div>
-        <button class="h-[50px] {mediumAccentGlassButton} my-4 md:my-0 md:mr-3 p-0" onclick={search}>Search</button>
-        <button class="h-[50px] {flatGlassButton}" onclick={clear}>Clear</button>
+        <button class="h-[50px] {primaryButton} my-4 md:my-0 md:mr-3 p-0" onclick={search}>Search</button>
+        <button class="h-[50px] {secondaryButton}" onclick={clear}>Clear</button>
     </div>
 
     <!--Panel grid list-->

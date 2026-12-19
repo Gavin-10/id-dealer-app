@@ -2,14 +2,14 @@
     import { resolve } from "$app/paths"
     import {Package, Headset, Pencil, ChevronRight} from "@lucide/svelte";
     import {
-        flatGlassButton,
-        largeTitle,
+        secondaryButton,
         mediumGlass,
         mediumGlassButton,
         medTitle,
         smallTitle,
         transitionSizeLarge,
-        transitionSizeSmall
+        transitionSizeSmall,
+        link, primaryButton
     } from "$lib/styles/styles";
     import { AlertDialog, Label, RadioGroup } from "bits-ui";
     import TextInput from "$lib/components/TextInput.svelte";
@@ -124,149 +124,117 @@
     </AlertDialog.Portal>
 </AlertDialog.Root>
 
-<div class="m-auto md:w-4/5 sm:w-full p-3">
+<div class="">
+    <div class="m-auto md:w-4/5 sm:w-full p-3 backdrop-blur-xs">
+        <!--Dealer profile segment-->
+        <h2 class="{medTitle}">Your Profile</h2>
+        <div class="flex flex-col md:flex-row items-stretch justify-between mt-3">
+            <!--Profile Information-->
+            <div class="w-full p-3 mr-0 md:mr-3 rounded-2xl inset-shadow-sm inset-shadow-slate-300 bg-slate-100">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-semibold text-2xl inline">{data.user?.tier} {#if data.user?.tier !== "Admin"}Dealer{/if}</h3>
+                    <button onclick={() => tierDialog = true} class="{primaryButton} backdrop-hue-rotate-30">Change Tier</button>
+                </div>
+                <hr class="my-3"/>
 
-    <!--Dealer profile segment-->
-    <h2 class="{medTitle}">Your Profile</h2>
-    <div class="flex flex-col md:flex-row items-stretch justify-between mt-3">
-        <!--Profile Information-->
-        <div class="w-full p-3 rounded-2xl bg-slate-100 shadow-xl mr-0 md:mr-3">
-            <div class="flex justify-between items-center">
-                <h3 class="font-semibold text-2xl inline">{data.user?.tier} Dealer</h3>
-                <button onclick={() => tierDialog = true} class="{flatGlassButton} backdrop-hue-rotate-30">Change Tier</button>
-            </div>
-            <hr class="my-3"/>
+                {#if !editInfo}
+                {@render simple_data("Name", data.user?.name, true)}
+                {@render simple_data("Business Name", data.user?.business, false)}
+                {@render simple_data("DBA", data.user?.dba, true)}
 
-            {#if !editInfo}
-            {@render simple_data("Name", data.user?.name, true)}
-            {@render simple_data("Business Name", data.user?.business, false)}
-            {@render simple_data("DBA", data.user?.dba, true)}
+                {@render simple_data("Address", address[0], false)}
+                {@render simple_data("City State", address[1] + ", " + address[2], false)}
+                {@render simple_data("Zip Code", address[3], true)}
 
-            {@render simple_data("Address", address[0], false)}
-            {@render simple_data("City State", address[1] + ", " + address[2], false)}
-            {@render simple_data("Zip Code", address[3], true)}
-
-            {@render simple_data("Total Orders", data.user?.totalOrders, false)}
-            {@render simple_data("Active Orders", data.user?.activeOrders, false)}
-            {@render simple_data("Pending Orders", data.user?.pendingOrders, false)}
-            {:else}
-            <form method="POST" action="?/updateInfo" use:enhance={() => {
-                return ({ result }) => {
-                    if (result.type === 'success') {
-                        data.user = result.data ?? null;
-                        address = typeof(result.data?.address) === 'string' ? result.data?.address.split(',') : [undefined, undefined, undefined, undefined];
-                        formSuccess = true;
-                    } else {
-                        formSuccess = false;
+                {@render simple_data("Total Orders", data.user?.totalOrders, false)}
+                {@render simple_data("Active Orders", data.user?.activeOrders, false)}
+                {@render simple_data("Pending Orders", data.user?.pendingOrders, false)}
+                {:else}
+                <form method="POST" action="?/updateInfo" use:enhance={() => {
+                    return ({ result }) => {
+                        if (result.type === 'success') {
+                            data.user = result.data ?? null;
+                            address = typeof(result.data?.address) === 'string' ? result.data?.address.split(',') : [undefined, undefined, undefined, undefined];
+                            formSuccess = true;
+                        } else {
+                            formSuccess = false;
+                        }
+                        editInfo = false;
+                        showDialog = true;
                     }
-                    editInfo = false;
-                    showDialog = true;
-                }
-            }}>
-                <TextInput value={data.user?.name ?? ""} tag="name" label="Name" required/>
-                <TextInput value={data.user?.business ?? ""} tag="businessName" label="Business Name" required/>
-                <TextInput value={data.user?.dba ?? ""} tag="dba" label="DBA" required={false}/>
-                <hr class="mt-3"/>
+                }}>
+                    <TextInput value={data.user?.name ?? ""} tag="name" label="Name" required/>
+                    <TextInput value={data.user?.business ?? ""} tag="businessName" label="Business Name" required/>
+                    <TextInput value={data.user?.dba ?? ""} tag="dba" label="DBA" required={false}/>
+                    <hr class="mt-3"/>
 
-                <TextInput value={address[0]} tag="street" label="Street Address" required/>
-                <div class="flex justify-between">
-                    <div class="w-full mr-1.5">
-                        <TextInput value={address[1]} tag="city" label="City" required/>
+                    <TextInput value={address[0]} tag="street" label="Street Address" required/>
+                    <div class="flex justify-between">
+                        <div class="w-full mr-1.5">
+                            <TextInput value={address[1]} tag="city" label="City" required/>
+                        </div>
+                        <div class="w-full ml-1.5">
+                            <SelectInput selectedOption={address[2]} options={US_STATES} defaultVal="Select State" tag="state" label="State" required/>
+                        </div>
                     </div>
-                    <div class="w-full ml-1.5">
-                        <SelectInput selectedOption={address[2]} options={US_STATES} defaultVal="Select State" tag="state" label="State" required/>
+                    <TextInput value={address[3]} tag="zip" label="Zip Code" required/>
+                    <hr class="mt-3"/>
+                    <div class="pt-3">
+                        <a class="{link}" href={resolve('/change-password')}>Change Password</a>
                     </div>
-                </div>
-                <TextInput value={address[3]} tag="zip" label="Zip Code" required/>
-                <hr class="mt-3"/>
-                <div class="pt-3">
-                    <a class="hover:cursor-pointer transition-colors hover:text-gray-800" href={resolve('/change-password')}>Change Password</a>
-                </div>
 
-                <div class="flex justify-between mt-3">
-                    <button type="submit" class="{flatGlassButton}">Update</button>
-                    <button onclick={() => editInfo = false} class="{flatGlassButton}">Cancel</button>
-                </div>
-            </form>
-            {/if}
-        </div>
-        <!--Profile Actions-->
-        <div class="w-full h-auto ml-0 sm:ml-3 mt-3 md:mt-0 flex flex-col justify-between">
-            <a href={resolve("/orders")} class="mb-3 {actionButton}">
-                Manage Orders
-                <Package size="64"/>
-            </a>
-            <a href={resolve("/contact-us")} class="{actionButton}">
-                Contact Us
-                <Headset size="64"/>
-            </a>
-            <button onclick={() => editInfo = true} class="mt-3 {actionButton}">
-                Edit Account
-                <Pencil size="64"/>
-            </button>
+                    <div class="flex justify-between mt-3">
+                        <button type="submit" class="{secondaryButton}">Update</button>
+                        <button onclick={() => editInfo = false} class="{secondaryButton}">Cancel</button>
+                    </div>
+                </form>
+                {/if}
+            </div>
+            <!--Profile Actions-->
+            <div class="w-full h-auto ml-0 md:ml-3 mt-3 md:mt-0 flex flex-col justify-between">
+                <a href={resolve("/orders")} class="mb-3 {actionButton}">
+                    Manage Orders
+                    <Package size="64"/>
+                </a>
+                <a href={resolve("/contact-us")} class="{actionButton}">
+                    Contact Us
+                    <Headset size="64"/>
+                </a>
+                <button onclick={() => editInfo = true} class="mt-3 {actionButton}">
+                    Edit Account
+                    <Pencil size="64"/>
+                </button>
+            </div>
         </div>
     </div>
 </div>
 
+{#snippet large_link(title: string, description: string, route: string)}
+    <a href="{route}" class="{transitionSizeLarge} mb-3 md:m-5 bg-slate-300 shadow-sm rounded-2xl md:w-full">
+        <img class="rounded-2xl shadow-md" src="abstract_panels.jpeg" alt="abstract panels"/>
+        <div class="p-3">
+            <h4 class="font-semibold text-2xl">{title}</h4>
+            <hr />
+            <p>{description}</p>
+        </div>
+    </a>
+{/snippet}
+
 <!--Product categories-->
-<h2 class="{medTitle} mb-5">Get Started</h2>
-{@render product_module(
-    "/test_gradient.jpg",
-    "Sample",
-    "Complete Solutions",
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    "View Solutions",
-    "/solutions",
-    true,
-    "solutions"
-)}
-
-{@render product_module(
-    "/test_gradient.jpg",
-    "Sample",
-    "Panels",
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    "View Panels",
-    "/panels",
-    false,
-    "panels"
-)}
-
-{@render product_module(
-    "/test_gradient.jpg",
-    "Sample",
-    "Accessories",
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-    "View Accessories",
-    "/accessories",
-    true,
-    "accessories"
-)}
+<div class="m-auto px-5">
+    <h2 class="{medTitle} mb-5">Get Started</h2>
+    <div class="flex flex-col md:flex-row justify-between md:justify-items-stretch">
+        {@render large_link("Panels", "Get technical specs, information pamphlets, and pricing on the LED panels we offer", "/panels")}
+        {@render large_link("Solutions", "Text about solutions here", "/solutions")}
+        {@render large_link("Accessories", "Accessories information here", "/accessories")}
+    </div>
+</div>
 
 
 <style>
-    .stage {
-        width: 100%;
-        object-fit: cover;
-        overflow: hidden;
-    }
-
-    .gradient {
-        background: linear-gradient(to bottom right, var(--site-red), var(--site-blue));
-    }
-
-    .solutions {
-        background: url("/Education.jpg") no-repeat center;
-        background-size: cover;
-    }
-
-    .panels {
-        background: url("/pixels.png") no-repeat center;
-        background-size: cover;
-    }
-
-    .accessories {
-        background: url("/med.png") no-repeat center;
-        background-size: cover;
+    .display-background {
+        background-image: url(/shapes.jpeg);
+        background-position: center;
+        backdrop-filter: blur(10px);
     }
 </style>

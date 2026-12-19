@@ -7,7 +7,8 @@ const transitionBase = 'transition duration-300 ease-in-out';
 export const transitionSizeSmall = `${transitionBase} md:hover:scale-103`;
 export const transitionSizeLarge = `${transitionBase} md:hover:scale-110`;
 
-export const flatGlassButton = `${transitionSizeLarge} hover:cursor-pointer p-3 rounded-md border border-slate-700 text-slate-700`;
+export const primaryButton = `bg-slate-300 shadow-sm rounded-md p-3 hover:cursor-pointer ${transitionSizeLarge}`;
+export const secondaryButton = `${transitionSizeLarge} inset-shadow-sm inset-shadow-slate-300 bg-slate-200 hover:cursor-pointer p-3 rounded-md text-slate-800`;
 export const roundedGlassButton = `${roundedGlass} ${transitionSizeLarge} hover:cursor-pointer px-5 py-3 rounded-md`;
 
 export const smallTitle = 'font-normal text-4xl';
@@ -31,3 +32,6 @@ const inputBase = 'bg-transparent rounded-md w-full ring-0 outline-0 border bord
 export const plainInput = `${inputBase} focus:border-white`;
 export const redInput = `${inputBase} focus:border-(--site-red)`;
 export const blueInput = `${inputBase} focus:border-(--site-blue)`;
+
+export const primarySurface = 'rounded-2xl bg-slate-100 shadow-xl';
+export const link = 'text-slate-800 transition-colors duration-300 ease-in-out hover:text-(--site-blue)';
