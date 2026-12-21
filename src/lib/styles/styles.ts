@@ -8,6 +8,7 @@ export const transitionSizeSmall = `${transitionBase} md:hover:scale-103`;
 export const transitionSizeLarge = `${transitionBase} md:hover:scale-110`;
 
 export const primaryButton = `bg-slate-300 shadow-sm rounded-md p-3 hover:cursor-pointer ${transitionSizeLarge}`;
+export const primaryButtonDisabled = `bg-gray-300 rounded-md p-3 hover:cursor-not-allowed`;
 export const secondaryButton = `${transitionSizeLarge} inset-shadow-sm inset-shadow-slate-300 bg-slate-200 hover:cursor-pointer p-3 rounded-md text-slate-800`;
 export const roundedGlassButton = `${roundedGlass} ${transitionSizeLarge} hover:cursor-pointer px-5 py-3 rounded-md`;
 
@@ -15,8 +16,8 @@ export const smallTitle = 'font-normal text-4xl';
 export const medTitle = 'text-center text-6xl font-semibold';
 export const largeTitle = 'text-center text-7xl md:text-9xl font-semibold';
 
-export const glassMenu = `rounded-md ${darkRoundedGlass} py-3 min-w-3xs max-h-[600px] overflow-y-scroll`;
-export const glassMenuItem = `p-3 transition duration-200 ease-in hover:bg-black/50 hover:cursor-pointer`;
+export const glassMenu = `rounded-2xl shadow-2xl border border-gray-200 bg-white py-3 min-w-3xs max-h-[600px] overflow-y-scroll`;
+export const glassMenuItem = `p-3 transition duration-200 ease-in hover:bg-gray-200 hover:cursor-pointer`;
 
 const mediumGlassBase = `rounded-md backdrop-blur-md border border-gray-500/40 border-b-gray-300/40`;
 export const mediumGlass = `${mediumGlassBase} glare`;
@@ -34,4 +35,5 @@ export const redInput = `${inputBase} focus:border-(--site-red)`;
 export const blueInput = `${inputBase} focus:border-(--site-blue)`;
 
 export const primarySurface = 'rounded-2xl bg-slate-100 shadow-xl';
+export const secondarySurface = 'rounded-2xl inset-shadow-sm inset-shadow-slate-300 bg-slate-100';
 export const link = 'text-slate-800 transition-colors duration-300 ease-in-out hover:text-(--site-blue)';

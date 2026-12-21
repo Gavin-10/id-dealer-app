@@ -54,7 +54,7 @@
     <div class="text-blue-500 flex lg:w-1/2 my-3">
         {@html getIcon(market)}
         <div class="border border-white rounded-full mx-3"></div>
-        <div class="w-[70%] text-white">
+        <div class="w-[70%] text-black">
             <h3 class="{smallTitle}">{market}</h3>
             <hr />
             <p>{text}</p>
@@ -71,9 +71,9 @@
 
 <img class="w-full h-[250px] md:h-[620px] min-z mt-0 md:mt-[80px]" src={data.panelData.photoUrl} alt={data.panelData.series}/>
 <!--Series information-->
-<div class="relative md:w-4/5 sm:w-full m-auto p-3 z-5">
+<div class="md:w-4/5 sm:w-full m-auto p-3 z-5">
     <!--Information blurbs-->
-    <div class="bg-(--site-background) p-5 rounded-2xl">
+    <div class="p-5 rounded-2xl">
         <h1 class="my-3 {medTitle}">{ data.series }</h1>
         <hr class="mb-3"/>
 
@@ -94,7 +94,7 @@
 </div>
 
 <!--Series product cards-->
-<div class="bg-dots py-5">
+<div class="py-5">
     {#if activeProducts.length > 0}
         <h2 class="mt-6 {medTitle}">Available Panels:</h2>
         <div class="flex flex-wrap align-stretch m-auto md:w-4/5 sm:w-full py-3">
@@ -117,12 +117,5 @@
 <style>
     .min-z {
         z-index: 0;
-    }
-
-    .bg-dots {
-        background-image: url('/dots2.jpg');
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center;
     }
 </style>

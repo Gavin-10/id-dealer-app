@@ -9,7 +9,7 @@
         smallTitle,
         transitionSizeLarge,
         transitionSizeSmall,
-        link, primaryButton
+        link, primaryButton, secondarySurface
     } from "$lib/styles/styles";
     import { AlertDialog, Label, RadioGroup } from "bits-ui";
     import TextInput from "$lib/components/TextInput.svelte";
@@ -130,7 +130,7 @@
         <h2 class="{medTitle}">Your Profile</h2>
         <div class="flex flex-col md:flex-row items-stretch justify-between mt-3">
             <!--Profile Information-->
-            <div class="w-full p-3 mr-0 md:mr-3 rounded-2xl inset-shadow-sm inset-shadow-slate-300 bg-slate-100">
+            <div class="w-full p-3 mr-0 md:mr-3 {secondarySurface}">
                 <div class="flex justify-between items-center">
                     <h3 class="font-semibold text-2xl inline">{data.user?.tier} {#if data.user?.tier !== "Admin"}Dealer{/if}</h3>
                     <button onclick={() => tierDialog = true} class="{primaryButton} backdrop-hue-rotate-30">Change Tier</button>
@@ -209,9 +209,9 @@
     </div>
 </div>
 
-{#snippet large_link(title: string, description: string, route: string)}
+{#snippet large_link(title: string, description: string, route: string, src: string, alt: string)}
     <a href="{route}" class="{transitionSizeLarge} mb-3 md:m-5 bg-slate-300 shadow-sm rounded-2xl md:w-full">
-        <img class="rounded-2xl shadow-md" src="abstract_panels.jpeg" alt="abstract panels"/>
+        <img class="rounded-2xl shadow-md" src={src} alt={alt}/>
         <div class="p-3">
             <h4 class="font-semibold text-2xl">{title}</h4>
             <hr />
@@ -224,9 +224,9 @@
 <div class="m-auto px-5">
     <h2 class="{medTitle} mb-5">Get Started</h2>
     <div class="flex flex-col md:flex-row justify-between md:justify-items-stretch">
-        {@render large_link("Panels", "Get technical specs, information pamphlets, and pricing on the LED panels we offer", "/panels")}
-        {@render large_link("Solutions", "Text about solutions here", "/solutions")}
-        {@render large_link("Accessories", "Accessories information here", "/accessories")}
+        {@render large_link("Panels", "Get technical specs, information pamphlets, and pricing on the LED panels we offer", "/panels", "abstract_panels.jpeg", "abstract video wall panels")}
+        {@render large_link("Solutions", "Text about solutions here", "/solutions", "solutions.jpeg", "video wall solution")}
+        {@render large_link("Accessories", "Accessories information here", "/accessories", "accessories.jpeg", "abstract video wall accessories")}
     </div>
 </div>
 

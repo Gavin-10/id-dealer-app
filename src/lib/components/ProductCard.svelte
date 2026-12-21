@@ -1,7 +1,12 @@
 
 <script lang="ts">
 
-    import {mediumAccentGlassButton, smallTitle, mediumAccentDisabledGlassButton} from "$lib/styles/styles.ts";
+    import {
+        mediumAccentGlassButton,
+        smallTitle,
+        mediumAccentDisabledGlassButton,
+        secondarySurface, primaryButton
+    } from "$lib/styles/styles.ts";
 
     import { Download } from "@lucide/svelte";
     import { SvelteMap } from 'svelte/reactivity';
@@ -90,7 +95,7 @@
     })
 </script>
 
-<div class="bg-gray-700/40 p-3 rounded-xl backdrop-blur-md">
+<div class="{secondarySurface} p-3">
     <h3 class="{smallTitle}">{product.partNumber}</h3>
     <h4 class="font-semibold text-2xl">{product.status.status}</h4>
     <hr />
@@ -108,7 +113,7 @@
     {/each}
 
     <div class="flex justify-end mt-3">
-        <button class="{product.hasSpecSheet ? mediumAccentGlassButton : mediumAccentDisabledGlassButton} flex justify-between w-40" onclick={async () => await downloadSpecSheet()} disabled={!product.hasSpecSheet}>
+        <button class="{product.hasSpecSheet ? primaryButton : mediumAccentDisabledGlassButton} flex justify-between w-40" onclick={async () => await downloadSpecSheet()} disabled={!product.hasSpecSheet}>
             Download
             <Download />
         </button>
