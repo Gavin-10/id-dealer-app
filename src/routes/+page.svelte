@@ -9,7 +9,7 @@
         smallTitle,
         transitionSizeLarge,
         transitionSizeSmall,
-        link, primaryButton, secondarySurface
+        link, primaryButton, secondarySurface, primarySurface, primaryButtonDisabled
     } from "$lib/styles/styles";
     import { AlertDialog, Label, RadioGroup } from "bits-ui";
     import TextInput from "$lib/components/TextInput.svelte";
@@ -84,34 +84,34 @@
 <AlertDialog.Root bind:open={tierDialog}>
     <AlertDialog.Portal>
         <AlertDialog.Overlay class=" bg-black/40 backdrop-blur-md fixed inset-0 z-50"/>
-        <AlertDialog.Content class="{mediumGlass} shadow-lg p-4 w-[90%] md:w-[400px] border fixed left-[5%] md:left-[50%] md:translate-x-[-200px] top-[25%] z-50">
+        <AlertDialog.Content class="{primarySurface} p-4 w-[90%] md:w-[400px] fixed left-[5%] md:left-[50%] md:translate-x-[-200px] top-[25%] z-50">
             <AlertDialog.Title class="text-center text-3xl font-medium">Select Tier</AlertDialog.Title>
             <RadioGroup.Root bind:value={selectedTier} class="flex flex-col gap-4 mb-3">
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="tier1"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-cyan-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Tier 1</Label.Root>
                 </div>
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="tier2"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-cyan-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Tier 2</Label.Root>
                 </div>
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="tier3"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-cyan-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Tier 3</Label.Root>
                 </div>
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="preferred"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-cyan-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Preferred Tier</Label.Root>
                 </div>
@@ -133,7 +133,7 @@
             <div class="w-full p-3 mr-0 md:mr-3 {secondarySurface}">
                 <div class="flex justify-between items-center">
                     <h3 class="font-semibold text-2xl inline">{data.user?.tier} {#if data.user?.tier !== "Admin"}Dealer{/if}</h3>
-                    <button onclick={() => tierDialog = true} class="{primaryButton} backdrop-hue-rotate-30">Change Tier</button>
+                    <button disabled={data.user?.tier === "Admin"} onclick={() => tierDialog = true} class="{data.user?.tier === "Admin" ? primaryButtonDisabled : primaryButton} backdrop-hue-rotate-30">Change Tier</button>
                 </div>
                 <hr class="my-3"/>
 
