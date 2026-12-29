@@ -85,7 +85,7 @@
     <!--Panel search form-->
     <div class="flex flex-col md:flex-row justify-between md:items-end mt-5">
         <div class="w-full mr-3">
-            <TextInput label="Search" bind:value={searchVal} tag="search" color="blue" large/>
+            <TextInput label="Search" bind:value={searchVal} tag="search" color={true} large/>
         </div>
         <div class="w-full md:w-100 mr-3">
             <SelectInput tag="market" label="Market" defaultVal="All Markets" bind:selectedOption={selectedMarket} options={markets} large/>

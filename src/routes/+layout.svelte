@@ -72,11 +72,11 @@
 		: ''}
 >
 	<div
-		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center shadow-lg bg-slate-100 z-50"
+		class="w-full h-[80px] px-4 py-3 hidden md:flex justify-between items-center shadow-lg bg-gray-100 z-50"
 	>
 		<a
 			href={resolve('/')}
-			class="logo {transitionSizeLarge} inset-shadow-sm inset-shadow-slate-300 bg-slate-200 hover:cursor-pointer rounded-md text-slate-700"
+			class="logo {transitionSizeLarge} inset-shadow-sm inset-shadow-gray-300 bg-gray-200 hover:cursor-pointer rounded-md text-gray-700"
 		>
 			<img class="logo" src={asset('/logo_clear.png')} alt="Imagine Display Logo" />
 		</a>

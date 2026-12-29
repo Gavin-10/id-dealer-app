@@ -57,7 +57,7 @@
 					bind:value={email}
 					tag="email"
 					label="Email"
-					color="blue"
+					color
 					type="email"
 					required
 				/>
@@ -65,7 +65,7 @@
 					bind:value={password}
 					tag="password"
 					label="Password"
-					color="red"
+					color
 					type="password"
 					required
 				/>

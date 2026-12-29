@@ -56,9 +56,9 @@
             <h1 class={smallTitle}>{message}</h1>
 
             <div class="my-5">
-                <TextInput bind:value={oldPassword} tag="old_password" label="Old Password" color="blue" type="password" required/>
-                <TextInput bind:value={newPassword} tag="new_password" label="New Password" color="red" type="password" required/>
-                <TextInput bind:value={newPasswordConfirm} tag="new_password_confirm" label="Confirm Password" color="red" type="password" required/>
+                <TextInput bind:value={oldPassword} tag="old_password" label="Old Password" color type="password" required/>
+                <TextInput bind:value={newPassword} tag="new_password" label="New Password" color type="password" required/>
+                <TextInput bind:value={newPasswordConfirm} tag="new_password_confirm" label="Confirm Password" color type="password" required/>
             </div>
 
             <div class="flex justify-between items-center">

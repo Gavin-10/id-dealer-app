@@ -27,7 +27,7 @@
     let showDialog = $state(false);
     let formSuccess = $state(false);
 
-    const actionButton = `bg-slate-300 shadow-sm rounded-2xl h-full flex items-center justify-between font-normal text-left text-4xl py-5 px-12 hover:cursor-pointer ${transitionSizeSmall}`
+    const actionButton = `bg-(--site-real-blue) text-white rounded-2xl h-full flex items-center justify-between font-normal text-left text-4xl py-5 px-12 hover:cursor-pointer ${transitionSizeSmall}`
 
     const US_STATES = [
         "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
@@ -90,28 +90,28 @@
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="tier1"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-(--site-blue) data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Tier 1</Label.Root>
                 </div>
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="tier2"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-(--site-blue) data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Tier 2</Label.Root>
                 </div>
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="tier3"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-(--site-blue) data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Tier 3</Label.Root>
                 </div>
                 <div class="text-foreground group flex select-none items-center transition-all">
                     <RadioGroup.Item
                             value="preferred"
-                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-blue-500 data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
+                            class="mr-2 border-border-input bg-background hover:border-dark-40 data-[state=checked]:border-(--site-blue) data-[state=checked]:border-6 size-5 shrink-0 cursor-default rounded-full border transition-all duration-100 ease-in-out"
                     />
                     <Label.Root>Preferred Tier</Label.Root>
                 </div>
@@ -163,21 +163,21 @@
                         showDialog = true;
                     }
                 }}>
-                    <TextInput value={data.user?.name ?? ""} tag="name" label="Name" required/>
-                    <TextInput value={data.user?.business ?? ""} tag="businessName" label="Business Name" required/>
-                    <TextInput value={data.user?.dba ?? ""} tag="dba" label="DBA" required={false}/>
+                    <TextInput value={data.user?.name ?? ""} tag="name" label="Name" required color/>
+                    <TextInput value={data.user?.business ?? ""} tag="businessName" label="Business Name" required color/>
+                    <TextInput value={data.user?.dba ?? ""} tag="dba" label="DBA" required={false} color/>
                     <hr class="mt-3"/>
 
-                    <TextInput value={address[0]} tag="street" label="Street Address" required/>
+                    <TextInput value={address[0]} tag="street" label="Street Address" required color/>
                     <div class="flex justify-between">
                         <div class="w-full mr-1.5">
-                            <TextInput value={address[1]} tag="city" label="City" required/>
+                            <TextInput value={address[1]} tag="city" label="City" required color/>
                         </div>
                         <div class="w-full ml-1.5">
                             <SelectInput selectedOption={address[2]} options={US_STATES} defaultVal="Select State" tag="state" label="State" required/>
                         </div>
                     </div>
-                    <TextInput value={address[3]} tag="zip" label="Zip Code" required/>
+                    <TextInput value={address[3]} tag="zip" label="Zip Code" required color/>
                     <hr class="mt-3"/>
                     <div class="pt-3">
                         <a class="{link}" href={resolve('/change-password')}>Change Password</a>
@@ -210,7 +210,7 @@
 </div>
 
 {#snippet large_link(title: string, description: string, route: string, src: string, alt: string)}
-    <a href="{route}" class="{transitionSizeLarge} mb-3 md:m-5 bg-slate-300 shadow-sm rounded-2xl md:w-full">
+    <a href="{route}" class="{transitionSizeLarge} mb-3 md:m-5 bg-gray-300 shadow-sm rounded-2xl md:w-full">
         <img class="rounded-2xl shadow-md" src={src} alt={alt}/>
         <div class="p-3">
             <h4 class="font-semibold text-2xl">{title}</h4>

@@ -42,17 +42,17 @@
         }}>
             <div>
                 <Label.Root for="name" class="m-0 p-0 text-sm font-medium">Name</Label.Root>
-                <input required value={data.user?.name} id="name" name="name" class="h-[50px] bg-transparent rounded-md w-full ring-0 outline-0 border border-gray-500 transition-colors duration-300 ease-in-out focus:border-(--site-blue)"/>
+                <input required value={data.user?.name} id="name" name="name" class="h-[50px] bg-transparent rounded-md w-full ring-0 outline-0 border border-gray-500 transition-colors duration-300 ease-in-out focus:border-(--site-real-red)"/>
             </div>
 
             <div class="mt-3">
                 <Label.Root for="email" class="m-0 p-0 text-sm font-medium">Email</Label.Root>
-                <input required value={data.user?.email} type="email" id="email" name="email" class="h-[50px] bg-transparent rounded-md w-full ring-0 outline-0 border border-gray-500 transition-colors duration-300 ease-in-out focus:border-(--site-blue)"/>
+                <input required value={data.user?.email} type="email" id="email" name="email" class="h-[50px] bg-transparent rounded-md w-full ring-0 outline-0 border border-gray-500 transition-colors duration-300 ease-in-out focus:border-(--site-real-red)"/>
             </div>
 
             <div class="mt-3">
                 <Label.Root for="message" class="m-0 p-0 text-sm font-medium">Message</Label.Root>
-                <textarea id="message" name="message" class="h-30 bg-transparent rounded-md w-full ring-0 outline-0 border border-gray-500 transition-colors duration-300 ease-in-out focus:border-(--site-red)"></textarea>
+                <textarea id="message" name="message" class="h-30 bg-transparent rounded-md w-full ring-0 outline-0 border border-gray-500 transition-colors duration-300 ease-in-out focus:border-(--site-real-red)"></textarea>
             </div>
 
             <div class="flex justify-between mt-3">
@@ -67,7 +67,7 @@
                 <h3 class="{smallTitle} mb-2">General Inquiries</h3>
                 <hr class="text-gray-600"/>
                 <p>For non-sales questions or support, email us directly.</p>
-                <button onclick={copyEmail} class="underline hover:cursor-pointer transition hover:text-cyan-500">info@imagine-displays.com</button>
+                <button onclick={copyEmail} class="underline hover:cursor-pointer transition hover:text-(--site-blue)">info@imagine-displays.com</button>
             </div>
 
             <div>
@@ -77,7 +77,7 @@
                     <p>375 Winkler Drive, Ste A</p>
                     <p>Alpharetta, GA 30004</p>
                 </div>
-                <p>Phone: <button class="underline hover:cursor-pointer transition hover:text-cyan-500">(404) 720-2878</button></p>
+                <p>Phone: <button class="underline hover:cursor-pointer transition hover:text-(--site-blue)">(404) 720-2878</button></p>
             </div>
         </div>
     </div>

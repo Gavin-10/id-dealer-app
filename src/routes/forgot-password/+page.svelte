@@ -56,7 +56,7 @@
 						bind:value={email}
 						tag="email"
 						label="Email"
-						color="blue"
+						color
 						type="email"
 						required
 					/>

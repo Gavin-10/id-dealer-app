@@ -7,6 +7,9 @@
     --site-red: #f22248;
     --site-background: #12131a;
 
+    --site-real-blue: #0F4C81;
+    --site-real-red: #c41132;
+
     .glass-background {
         background: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.05));
     }
