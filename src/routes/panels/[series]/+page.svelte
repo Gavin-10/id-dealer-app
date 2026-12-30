@@ -50,8 +50,8 @@
 {/snippet}
 
 <!--Snippet for each of the series market blurbs-->
-{#snippet market(market: string, text: string, red: boolean)}
-    <div class="{ red ? "text-[#9D162E]" : "text-(--site-real-blue)"} flex lg:w-1/2 my-3">
+{#snippet market(market: string, text: string)}
+    <div class="text-[#9D162E] flex lg:w-1/2 my-3">
         {@html getIcon(market)}
         <div class="border border-white rounded-full mx-3"></div>
         <div class="w-[70%] text-black">
@@ -88,7 +88,7 @@
     <!--Market Blurbs-->
     <div class="flex flex-wrap justify-between">
         {#each markets as mark, index (mark.title.title)}
-            {@render market(mark.title.title, mark.text, index % 2 === 0)}
+            {@render market(mark.title.title, mark.text)}
         {/each}
     </div>
 </div>

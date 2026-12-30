@@ -10,7 +10,7 @@
 		secondaryButton,
 		glassMenu,
 		glassMenuItem,
-		transitionSizeLarge
+		transitionSizeLarge, primarySurface, primaryButton, secondarySurface
 	} from '$lib/styles/styles.js';
 	import { authClient } from '$lib/client.js';
 	import { goto } from '$app/navigation';
@@ -134,26 +134,15 @@
 <div
 	class="{includes('login') || includes('forgot-password') || includes('set-password')
 		? 'hidden'
-		: ''} fixed top-5 right-5 z-10 md:hidden"
->
-	<button
-		onclick={logout}
-		class="glare border border-gray-500/40 border-b-gray-400/40 backdrop-blur-md {transitionSizeLarge} rounded-full p-3 hover:cursor-pointer"
-		><LogOut /></button
-	>
-</div>
-<div
-	class="{includes('login') || includes('forgot-password') || includes('set-password')
-		? 'hidden'
-		: ''} fixed bottom-0 left-0 z-10 flex w-full items-center justify-between p-3 backdrop-blur-md md:hidden"
+		: ''} fixed bottom-0 left-0 z-10 flex w-full items-center justify-between p-3 md:hidden {secondarySurface} rounded-none"
 >
 	<a
 		href={resolve('/')}
-		class="flex w-20 flex-col items-center rounded-full border p-2 backdrop-blur-md transition select-none active:scale-110 {page.url.href.endsWith(
+		class="flex w-20 flex-col items-center rounded-full p-2 select-none transition-shadow active:scale-110 {page.url.href.endsWith(
 			'/'
 		)
-			? 'border-cyan-300/15 border-b-cyan-500/30 shadow-lg shadow-cyan-500/20'
-			: 'border-gray-300/10 border-b-gray-200/15'}"
+			? 'inset-shadow-sm inset-shadow-gray-300 bg-gray-100'
+			: 'border border-gray-200'}"
 	>
 		<House class="m-0" size="18" />
 		<p class="text-xs">Home</p>
@@ -161,13 +150,13 @@
 
 	<button
 		onclick={() => (mobileOpen = !mobileOpen)}
-		class="flex w-20 flex-col items-center rounded-full border p-2 text-xs backdrop-blur-md transition select-none active:scale-110 {includes(
+		class="flex w-20 flex-col items-center rounded-full text-xs p-2 transition-shadow select-none active:scale-110 {includes(
 			'/panels'
 		) ||
 		includes('/solutions') ||
 		includes('/accessories')
-			? 'border-cyan-300/15 border-b-cyan-500/30 shadow-lg shadow-cyan-500/20'
-			: 'border-gray-300/10 border-b-gray-200/15'}"
+			? 'inset-shadow-sm inset-shadow-gray-300 bg-gray-100'
+			: 'border border-gray-200'}"
 	>
 		<Layers class="m-0" size="18" />
 		Products
@@ -175,11 +164,11 @@
 
 	<a
 		href={resolve('/orders')}
-		class="flex w-20 flex-col items-center rounded-full border p-2 backdrop-blur-md transition select-none active:scale-110 {includes(
+		class="flex w-20 flex-col items-center rounded-full p-2 transition-shadow select-none active:scale-110 {includes(
 			'/orders'
 		)
-			? 'border-cyan-300/15 border-b-cyan-500/30 shadow-lg shadow-cyan-500/20'
-			: 'border-gray-300/10 border-b-gray-200/15'}"
+			? 'inset-shadow-sm inset-shadow-gray-300 bg-gray-100'
+			: 'border border-gray-200'}"
 	>
 		<Package class="m-0" size="18" />
 		<p class="text-xs">Orders</p>
@@ -187,11 +176,11 @@
 
 	<a
 		href={resolve('/contact-us')}
-		class="flex w-20 flex-col items-center rounded-full border p-2 backdrop-blur-md transition select-none active:scale-110 {includes(
+		class="flex w-20 flex-col items-center rounded-full p-2 transition-shadow select-none active:scale-110 {includes(
 			'/contact-us'
 		)
-			? 'border-cyan-300/15 border-b-cyan-500/30 shadow-lg shadow-cyan-500/20'
-			: 'border-gray-300/10 border-b-gray-200/15'}"
+			? 'inset-shadow-sm inset-shadow-gray-300 bg-gray-100'
+			: 'border border-gray-200'}"
 	>
 		<Headset class="m-0" size="18" />
 		<p class="text-xs">Contact</p>
@@ -215,18 +204,30 @@
 	</div>
 {/if}
 
-<main class="min-h-screen">
+<main class="min-h-screen mb-7">
+	<div
+			class="{includes('login') || includes('forgot-password') || includes('set-password')
+		? 'hidden'
+		: ''} flex justify-end p-3 pb-0 md:hidden"
+	>
+		<button
+				onclick={logout}
+				class="bg-(--site-real-blue) text-white p-3 hover:cursor-pointer {transitionSizeLarge} rounded-full p-3 hover:cursor-pointer"
+		><LogOut /></button
+		>
+	</div>
 	{@render children()}
 </main>
 
 <footer
 	class="{includes('login') || includes('forgot-password') || includes('set-password')
 		? 'hidden'
-		: ''} relative z-5"
+		: ''} z-5"
 >
-	<div class="bg-slate-400 p-10">
+	<div class="bg-(--site-real-blue) text-white p-10">
 		<p class="text-center">&copy Copyright Imagine Displays. All rights reserved.</p>
 	</div>
+	<div class="h-[75px] md:hidden"></div>
 </footer>
 
 <style>
